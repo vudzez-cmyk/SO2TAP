@@ -1,0 +1,139 @@
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#000;
+  color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  padding-top:env(safe-area-inset-top);
+}
+.hidden{display:none}
+
+.subscribe{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.subscribe button{
+  width:260px;
+  height:46px;
+  margin-top:12px;
+  border-radius:14px;
+  border:none;
+  background:#ffb300;
+  font-weight:900;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  padding:14px 16px;
+}
+
+.balance{
+  text-align:right;
+  font-size:26px;
+  font-weight:800;
+}
+
+.center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:calc(100dvh - 160px);
+}
+
+.orb-wrap{
+  position:relative;
+  width:240px;
+  height:240px;
+}
+
+.glow{
+  position:absolute;
+  inset:-60px;
+  pointer-events:none;
+}
+
+.glow.back{
+  background:radial-gradient(circle,rgba(255,170,0,.35),transparent 70%);
+  filter:blur(45px);
+}
+
+.glow.front{
+  inset:-30px;
+  background:radial-gradient(circle,rgba(255,200,80,.6),transparent 65%);
+  filter:blur(20px);
+}
+
+.orb{
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ffe29a,#ffb300 60%,#ff9800);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  font-weight:900;
+  color:#2b1c00;
+  cursor:pointer;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 30px rgba(255,170,0,.6)}
+  50%{box-shadow:0 0 60px rgba(255,200,80,.9)}
+  100%{box-shadow:0 0 30px rgba(255,170,0,.6)}
+}
+
+.energy{
+  width:80%;
+  margin-top:18px;
+}
+
+.energy-bar{
+  height:7px;
+  background:#222;
+  border-radius:6px;
+}
+
+.energy-fill{
+  height:100%;
+  background:linear-gradient(90deg,#ffd36a,#ff9f00);
+}
+
+.menu{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  display:flex;
+  background:#000;
+  border-top:1px solid #222;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+
+.menu button{
+  flex:1;
+  background:none;
+  border:none;
+  color:#aaa;
+  padding:12px;
+}
+
+.menu .active{color:#ffb300}
+
+.panel{
+  position:fixed;
+  bottom:60px;
+  left:0;
+  right:0;
+  background:#000;
+  padding:20px;
+}

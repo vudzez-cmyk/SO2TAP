@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>STANDOFF GOLD TAP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="subscribe" class="subscribe">
+  <h2>Подпишитесь на канал</h2>
+  <p>Для доступа к игре</p>
+  <button onclick="openChannel()">Подписаться</button>
+  <button onclick="confirmSubscribe()">Я подписался</button>
+</div>
+
+<div id="app" class="app hidden">
+
+  <div class="top">
+    <div class="title">STANDOFF GOLD TAP</div>
+    <div class="balance">
+      <div id="gold">0</div>
+      <small>GOLD</small>
+    </div>
+  </div>
+
+  <div class="center">
+    <div class="orb-wrap">
+      <div class="glow back"></div>
+      <div class="glow front"></div>
+      <div class="orb" id="orb">GOLD</div>
+    </div>
+
+    <div class="energy">
+      <div class="energy-bar">
+        <div class="energy-fill" id="energyFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu">
+    <button class="active" onclick="setScreen('earn',this)">Earn</button>
+    <button onclick="setScreen('boosts',this)">Boosts</button>
+    <button onclick="setScreen('withdraw',this)">Вывод</button>
+  </div>
+
+  <div id="boosts" class="panel hidden">
+    <h2>Boosts</h2>
+    <button onclick="activateBoost2x()">⚡ Boost x2 (30s)</button>
+    <button onclick="activateAutoTap()">🤖 Auto Tap (60s)</button>
+  </div>
+
+  <div id="withdraw" class="panel hidden">
+    <h2>Вывод</h2>
+    <p>100 TAPS = 10 GOLD</p>
+    <input id="gameId" placeholder="Game ID">
+    <input id="amount" placeholder="Сумма GOLD">
+    <button onclick="withdraw()">Вывести</button>
+    <div id="withdrawStatus"></div>
+  </div>
+
+</div>
+
+<script src="telegram.js"></script>
+<script src="boosts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
